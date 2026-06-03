@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chenying Lin | CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f6f1e8;
+      --sheet: #fffdf7;
+      --ink: #171512;
+      --muted: #6f675d;
+      --line: #ded5c8;
+      --rust: #bb4f2e;
+      --blue: #315f86;
+      --shadow: 0 24px 70px rgba(44, 33, 24, .16);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(187,79,46,.16), transparent 28%),
+        radial-gradient(circle at 92% 8%, rgba(49,95,134,.18), transparent 30%),
+        linear-gradient(135deg, #f8f2e8 0%, #efe6d8 100%);
+      font-family: "IBM Plex Sans", sans-serif;
+      line-height: 1.5;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .34;
+      background-image:
+        linear-gradient(rgba(23,21,18,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23,21,18,.035) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 16px 0;
+      backdrop-filter: blur(16px);
+    }
+    .brand {
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav a.button, .nav-links a {
+      border: 1px solid rgba(23,21,18,.16);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255,253,247,.78);
+      padding: 8px 13px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .nav a:hover {
+      transform: translateY(-1px);
+      border-color: var(--rust);
+      background: #fffdf7;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      margin: 18px auto 46px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      color: var(--rust);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-family: Fraunces, serif;
+      font-size: clamp(42px, 7vw, 74px);
+      line-height: .95;
+      letter-spacing: -.045em;
+    }
+    .subtitle {
+      max-width: 720px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .actions a {
+      border-radius: 14px;
+      border: 1px solid rgba(23,21,18,.16);
+      color: var(--ink);
+      background: rgba(255,253,247,.82);
+      padding: 11px 14px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(44,33,24,.08);
+    }
+    .actions a.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--sheet);
+    }
+
+    .viewer-shell {
+      overflow: hidden;
+      border: 1px solid rgba(23,21,18,.14);
+      border-radius: 26px;
+      background: rgba(255,253,247,.9);
+      box-shadow: var(--shadow);
+    }
+    .viewer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      background:
+        linear-gradient(90deg, rgba(187,79,46,.12), transparent 38%),
+        rgba(255,253,247,.86);
+    }
+    .pdf-frame {
+      display: block;
+      width: 100%;
+      height: min(82vh, 980px);
+      min-height: 620px;
+      border: 0;
+      background: #3b3834;
+    }
+    .fallback {
+      padding: 22px;
+      color: var(--muted);
+    }
+    .fallback a { color: var(--blue); font-weight: 700; }
+
+    @media (max-width: 760px) {
+      .nav, .hero {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .nav { display: flex; }
+      .hero { grid-template-columns: 1fr; }
+      .actions { justify-content: flex-start; }
+      .pdf-frame {
+        height: 76vh;
+        min-height: 520px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <nav class="nav">
+    <a class="brand" href="index.html">Chenying Lin</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="portfolio_artbook_en.html">Portfolio</a>
+      <a href="resume-css.tex">TeX Source</a>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Curriculum Vitae / PDF Viewer</div>
+        <h1>Chenying Lin</h1>
+        <p class="subtitle">The CV below is embedded directly from the current PDF source. Visitors can read it in-page, open it in a dedicated browser tab, or download the file.</p>
+      </div>
+      <div class="actions">
+        <a class="primary" href="111.pdf" target="_blank" rel="noopener">Open PDF</a>
+        <a href="111.pdf" download>Download</a>
+      </div>
+    </header>
+
+    <section class="viewer-shell" aria-label="CV PDF viewer">
+      <div class="viewer-top">
+        <span>111.pdf</span>
+        <span>Inline resume preview</span>
+      </div>
+      <iframe class="pdf-frame" src="111.pdf#view=FitH" title="Chenying Lin CV PDF">
+        <div class="fallback">
+          This browser cannot display embedded PDFs. <a href="111.pdf">Open the CV PDF directly.</a>
+        </div>
+      </iframe>
+    </section>
+  </main>
+</body>
+</html>

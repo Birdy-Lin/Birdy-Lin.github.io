@@ -1,0 +1,411 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=2 cm,
+    bottom=2 cm,
+    left=1.5 cm,
+    right=1.5 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={Chenying Lin's CV},
+    pdfauthor={Chenying Lin},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small Chenying Lin - Page \thepage{} of \pageref*{LastPage}}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{5\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.3 cm
+}{
+    0.2 cm
+}
+
+% Level 1: hollow circle for top-level items
+\renewcommand\labelitemi{$\circ$}
+% Level 2: black circle for sub-items
+\newcommand{\labelitemii}{$\bullet$}
+
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.2 cm + 6pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{subhighlights}{
+    \begin{itemize}[
+        topsep=0.05 cm,
+        parsep=0.05 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 6pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.1 cm + 0.00001 cm
+    }{
+        0.1 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\newcommand{\placelastupdatedtext}{%
+  \AddToShipoutPictureFG*{%
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{}\hspace{\widthof{}}
+    }}}%
+  }%
+}%
+
+\let\hrefWithoutArrow\href
+
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \placelastupdatedtext
+    \begin{header}
+        \textbf{\fontsize{24 pt}{24 pt}\selectfont Chenying Lin}
+
+        \vspace{0.2 cm}
+
+        \mbox{\hrefWithoutArrow{https://birdy-lin.github.io}{\color{black}{\footnotesize\faGlobe}\hspace*{0.13cm}birdy-lin.github.io}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:birdy\_lin@whu.edu.cn}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}birdy\_lin@whu.edu.cn}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://github.com/Birdy-lin}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}Birdy-lin}}%
+    \end{header}
+
+    \vspace{0.3 cm}
+
+    % ==================== PROFILE ====================
+    \begin{onecolentry}
+        \small
+        Interdisciplinary researcher combining engineering rigor with sociological thinking. My work focuses on HCI, Social AI, LLM-based social simulation, and explainable AI systems.
+    \end{onecolentry}
+
+    \vspace{0.3 cm}
+
+    % ==================== EDUCATION ====================
+    \section{Education}
+
+        \begin{twocolentry}{
+        \textit{Sept 2023 -- Jul 2027}}
+            \textbf{Wuhan University}
+            \textit{| B.A. in Sociology, School of Sociology}
+        \end{twocolentry}
+
+        \vspace{0.10 cm}
+
+        \begin{onecolentry}
+            \begin{highlights}
+                \item GPA: 3.85/4.0 \; | \; Average Score: 90.4
+                \item \textbf{Coursework:} Advanced Mathematics (98), Probability Theory (96), Social Statistics (94), Introduction to Sociology (100), Social Research Methods (90), Big Data Analytics
+            \end{highlights}
+        \end{onecolentry}
+
+    % ==================== PUBLICATIONS ====================
+    \section{Publications}
+
+            \begin{onecolentry}
+                \textbf{Toward Valid Social Simulation through Personality Trait Steering in LLM Agents} \\
+                \textit{Conference Paper} | Neural Information Processing Systems, NeurIPS 2026 (Under Review) \\
+                Jingchi Yang\textsuperscript{1}, \textbf{\textit{Chenying Lin}}\textsuperscript{2}, Ke He\textsuperscript{3}, Bin Yang\textsuperscript{4}, Mang Ye\textsuperscript{5} \\
+                \textit{\textsuperscript{2}Second author; designed personality trait steering experiments across multi-agent social media simulation scenarios and developed the evaluation protocol measuring behavioral validity of conformity and extraversion interventions}
+            \end{onecolentry}
+
+            \vspace{0.20 cm}
+
+            \begin{onecolentry}
+                \textbf{CAX-Agent: Reliability-Centric APDL Automation via Model-Driven Recovery} \\
+                \textit{Conference Paper} | International Conference on Computer Modeling and Simulation, ICCMS 2026 \\
+                \textbf{\textit{Chenying Lin}}\textsuperscript{1}, Yichen Hai\textsuperscript{2}, Yi He\textsuperscript{3}, Ran Wang\textsuperscript{4}, Liang Yu\textsuperscript{5} \\
+                \textit{First author; conceived the experimental framework and led the full pipeline}
+            \end{onecolentry}
+
+    % ==================== RESEARCH EXPERIENCE ====================
+    \section{Research Experience}
+
+        \begin{twocolentry}{
+        \textit{Feb 2026 -- May 2026}}
+            \textbf{TRACE: Personality Steering for Valid LLM-based Social Simulation}
+        \end{twocolentry}
+        \begin{onecolentry}
+            \textit{Second author; supervised by Prof. Mang Ye, School of Computer Science, WHU}
+        \end{onecolentry}
+        \begin{onecolentry}
+            \textit{A RepE-based framework for steering personality traits in LLM social agents to achieve behavioral validity — submitted to NeurIPS 2026}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Co-developed TRACE using representation engineering (RepE) for targeted editing of personality traits in LLM social agents, addressing the validity problem in generative agent-based modeling.
+                \item Led experimental validation: designed and evaluated multi-agent social media simulations with conformity and extraversion steering, measuring effects on false news propagation across 12 simulated scenarios.
+                \item Demonstrated representation-level control achieves behavioral validity where prompt-based methods fail.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        \textit{Dec 2025 -- Apr 2026}}
+            \textbf{CAX-Agent: Recovery Strategies for LLM-based CAD/CAE Automation}
+        \end{twocolentry}
+        \begin{onecolentry}
+            \textit{First author; supervised by Prof. Liang Yu, School of Civil Aviation, Northwestern Polytechnical University}
+        \end{onecolentry}
+        \begin{onecolentry}
+            \textit{Systematic comparison of no-recovery, rule-only, and model-only strategies for LLM-driven engineering automation — accepted at ICCMS 2026}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Conceived the research agenda: proposed experimental framework and evaluation protocols based on hands-on experience with a production CAX agent system.
+                \item Designed and executed 450 systematic case-runs across 50 APDL tasks; led data collection, analysis, and interpretation.
+                \item First-author manuscript establishing the first systematic reliability benchmark for LLM-driven engineering automation.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        \textit{Dec 2024 -- Jun 2025}}
+            \textbf{Computational Text Analysis of Judicial Documents}
+        \end{twocolentry}
+        \begin{onecolentry}
+            \textit{Supervised by Prof. Gong Weigang, School of AI, WHU}
+        \end{onecolentry}
+        \begin{onecolentry}
+            \textit{Large-scale NLP analysis of 170,000 Chinese judicial documents for case outcome prediction}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Acquired cloud-based big data analytics (Google Cloud Platform) for large-scale social data processing.
+                \item \textbf{Research \& Modeling}
+                \begin{subhighlights}
+                    \item Conducted text mining and NLP on 170K Chinese judicial documents on betrothal gift disputes; developed an AI-based judgment prediction model for case outcome prediction.
+                    \item Report awarded \textbf{First Prize, Ziqiang Cup}.
+                \end{subhighlights}
+                \item \textbf{Product Development}
+                \begin{subhighlights}
+                    \item Co-led development of ``FaXiaoZhi'' (JustEase), a legal-domain AI agent built on judicial LLMs for smart governance and legal services.
+                \end{subhighlights}
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        \textit{Jun 2024 -- Sep 2024}}
+            \textbf{Algorithmic Ethics in the Platform Economy}
+        \end{twocolentry}
+        \begin{onecolentry}
+            \textit{Supervised by Prof. Chen Jiangjin, School of Philosophy, WHU}
+        \end{onecolentry}
+        \begin{onecolentry}
+            \textit{Qualitative investigation of algorithmic labor control in food delivery platforms}
+        \end{onecolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Led field research on food delivery platform algorithms: conducted in-depth interviews and participant observation with platform workers.
+                \item Revealed how platform algorithms construct information asymmetries and shape labor processes.
+                \item Awarded \textbf{National Third Prize}, Challenge Cup Unveiling and Command Competition.
+            \end{highlights}
+        \end{onecolentry}
+
+    % ==================== ENTREPRENEURSHIP ====================
+    \section{Entrepreneurship}
+
+        \begin{twocolentry}{
+        \textit{Jan 2026 -- Present}}
+            \textbf{Shanghai Ultradimension Technology Co., Ltd.}
+            \textit{| Co-founder \& COO}
+        \end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Building AI Agent solutions for industrial simulations and manufacturing workflows. Defined product vision and commercialization roadmap; secured \textbf{NVIDIA Inception Excellent Startup Certification}; currently in fundraising discussions with strategic investors.
+                \item Driving research in agent reliability for engineering automation (co-authored ICCMS 2026 paper); engaged with Shanghai Lujiazui \& Lingang industrial ecosystem.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        \textit{Jan 2025 -- Present}}
+            \textbf{Independent Game ``Solar Flare Line 3''}
+            \textit{| Lead Game Designer \& Writer}
+        \end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Exploring AI-assisted narrative generation and interactive storytelling systems through indie game development; authored 200,000+ words of design documents and scripts as lead writer for a narrative-driven 2D side-scrolling game.
+            \end{highlights}
+        \end{onecolentry}
+
+    % ==================== INTERNSHIP ====================
+    \section{Internship}
+
+        \begin{twocolentry}{
+        \textit{Sep 2025 -- Dec 2025}}
+            \textbf{Wuhan DreamStar Technology Co., Ltd.}
+            \textit{| AI Product \& Research Lead}
+        \end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Led R\&D of Merakku AI digital marketing platform: designed AI content generation pipeline with trend scraping, template generation, and automated distribution; deployed across 2 business lines, reducing operational labor costs and boosting brand exposure.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        \textit{Sep 2025 -- Dec 2025}}
+            \textbf{Transn Yulian Technology Co., Ltd.}
+            \textit{| AI R\&D Intern}
+        \end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Explored cutting-edge AI applications for enterprise-grade agent ``Transn Xiaoyuan'': automated prompt optimization, agent frontend UI/UX design, and AI-generated PPT solutions.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.2 cm}
+
+        \begin{twocolentry}{
+        \textit{Dec 2025 -- Mar 2026}}
+            \textbf{Beijing Lingyunshuke Information Technology Co., Ltd.}
+            \textit{| Full-stack Engineer (Intern)}
+        \end{twocolentry}
+
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Independently delivered a C-end social engineering product from 0 to 1 in one week — requirements, design, full-stack development to deployment.
+                \item Contributed to open-source AI agent platform \textbf{AgentBox} (unified API \& Web UI for Claude Code, Codex CLI in Docker containers) — a verifiable open-source contribution.
+            \end{highlights}
+        \end{onecolentry}
+
+    % ==================== HONORS & AWARDS ====================
+    \section{Honors \& Awards}
+
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{National Third Prize}, 19th Challenge Cup ``Unveiling and Command'' Special Competition \hfill \textit{Nov 2024}
+                \item \textbf{Outstanding Student in Social Engagement}, Wuhan University \hfill \textit{Jun 2025}
+                \item \textbf{Advanced Individual in Academic Innovation \& Entrepreneurship}, Wuhan University \hfill \textit{Mar 2025}
+                \item \textbf{Ziqiang Cup}: Special Prize and two First Prizes (incl. Judicial Document AI Analysis) \hfill \textit{Wuhan University}
+                \item \textbf{Runner-up}, NFL University Bowl (National Flag Football League) \hfill \textit{Jun 2025}
+            \end{highlights}
+        \end{onecolentry}
+
+    % ==================== SKILLS ====================
+    \section{Skills}
+
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{Research Tools:} SPSS, Stata, Python (pandas, NLP, text mining), MS Office
+                \item \textbf{Engineering:} React/Next.js, Node.js, Python, Docker, Redis, PostgreSQL, MongoDB; AI-assisted development with Claude Code across plugin $\to$ IDE $\to$ CLI toolchain
+                \item \textbf{Languages:} Mandarin, English (CET-6 559), Japanese
+            \end{highlights}
+        \end{onecolentry}
+
+\end{document}
