@@ -1,691 +1,602 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>chenying lin | ai native researcher in social science</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,350;14..32,400;14..32,450;14..32,500;14..32,600;14..32,650&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        :root {
-            --bg: #f4f3ee;
-            --surface: #ffffff;
-            --text: #141413;
-            --accent: #c15f3c;
-            --accent-hover: #a84e2e;
-            --accent-light: #f0ebe6;
-            --accent-blue: #6a9bcc;
-            --muted: #828179;
-            --muted-light: #b0aea5;
-            --border: #e8e6dc;
-            --card-bg: #ffffff;
-            --nav-h: 60px;
-            --max-w: 880px;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chenying Lin 林晨颖</title>
+<meta name="description" content="Chenying Lin studies sociology at Wuhan University, builds AI agents, writes a game and plays in a band.">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Disp; src: url(assets/fonts/anton.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-024F, U+2000-206F; }
+@font-face { font-family: Disp; src: url(assets/fonts/song-900.woff2) format("woff2"); font-display: swap; unicode-range: U+2E80-9FFF, U+3000-303F, U+FF00-FFEF; }
+@font-face { font-family: Song; font-weight: 400; src: url(assets/fonts/song-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Song; font-weight: 700; src: url(assets/fonts/song-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Song; font-weight: 900; src: url(assets/fonts/song-900.woff2) format("woff2"); font-display: swap; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --paper: #f3f0e8; --ink: #0e0e0e; --red: #ff3b1f; --blue: #2337ff;
+  --yellow: #ffd60a; --pink: #ff9ecb; --night: #130f2e; --news: #e9e3d1;
+  --pad: clamp(16px, 3vw, 48px);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); color: var(--ink); font: 400 17px/1.6 Song, Georgia, "Songti SC", serif; overflow-x: clip; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; background: var(--grain); opacity: .1; mix-blend-mode: multiply; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p { margin: 0 0 1em; }
+figure { margin: 0; }
+.d { font-family: Disp, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: .005em; }
+.m { font: 11px/1.4 ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; text-transform: uppercase; letter-spacing: .09em; }
 
-        html { scroll-behavior: smooth; }
+/* ── pages pile up like sheets on a desk ── */
+.page { position: sticky; top: 0; will-change: transform; transform-origin: 50% calc(100% - 50vh); }
+.torn { padding-top: 34px; }
+.e1 { clip-path: polygon(0 22px, 5% 6px, 11% 26px, 19% 3px, 27% 20px, 36% 0, 44% 24px, 53% 8px, 61% 28px, 70% 5px, 79% 22px, 88% 2px, 95% 18px, 100% 9px, 100% 100%, 0 100%); }
+.e2 { clip-path: polygon(0 8px, 7% 24px, 15% 4px, 24% 28px, 33% 10px, 41% 22px, 50% 0, 58% 26px, 67% 6px, 76% 20px, 84% 3px, 92% 25px, 100% 12px, 100% 100%, 0 100%); }
+.e3 { clip-path: polygon(0 16px, 4% 0, 12% 22px, 22% 7px, 30% 27px, 39% 5px, 48% 19px, 57% 2px, 66% 24px, 74% 9px, 83% 28px, 91% 6px, 100% 21px, 100% 100%, 0 100%); }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text);
-            background: var(--bg);
-            line-height: 1.7;
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
+/* ── fixed furniture ── */
+.folio { position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: 80; display: flex; flex-direction: column; gap: 10px; mix-blend-mode: difference; }
+.folio a { color: #fff; text-decoration: none; opacity: .55; font: 11px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .09em; }
+.folio a.on { opacity: 1; }
+.folio a.on::before { content: "● "; }
 
-        .container { max-width: var(--max-w); margin: 0 auto; padding: 0 28px; }
+/* ── cut-out letters ── */
+.ransom { text-transform: uppercase; }
+.ransom .w { display: inline-block; white-space: nowrap; margin-right: .22em; }
+.r { display: inline-block; line-height: 1; padding: .06em .13em .02em; margin: 0 .012em; font-style: normal;
+  transform: rotate(var(--a)) translateY(var(--y)); box-shadow: 1px 2px 0 rgba(0,0,0,.28); transition: transform .3s cubic-bezier(.2,1.6,.4,1); }
+.ransom:hover .r { transform: rotate(calc(var(--a) * -1.4)) translateY(calc(var(--y) * -1)); }
+.r0 { background: var(--ink); color: var(--paper); font-family: Disp, Impact, sans-serif; }
+.r1 { background: var(--news); color: var(--ink); font-family: Song, Georgia, serif; font-weight: 900; }
+.r2 { background: var(--red); color: #fff; font-family: Disp, Impact, sans-serif; }
+.r3 { background: var(--yellow); color: var(--ink); font-family: Georgia, "Times New Roman", Song, serif; font-weight: 700; font-style: italic; }
+.r4 { background: #fff; color: var(--ink); font-family: ui-monospace, Consolas, Song, monospace; font-weight: 700; outline: 1px solid var(--ink); outline-offset: -1px; }
+.r5 { background: var(--blue); color: #fff; font-family: Disp, Impact, sans-serif; }
+.r6 { background: var(--pink); color: var(--ink); font-family: Song, Georgia, serif; font-weight: 900; }
+.r7 { background: var(--news); color: var(--red); font-family: Disp, Impact, sans-serif; }
 
-        /* ─── Splash ─── */
-        #splash {
-            position: fixed; inset: 0; z-index: 1000;
-            background: var(--text);
-            display: flex; align-items: center; justify-content: center;
-            pointer-events: none;
-            animation: splashOut 0.7s cubic-bezier(0.22,1,0.36,1) 1.1s forwards;
-        }
-        #splash .splash-mark {
-            font-size: 30px; font-weight: 350; letter-spacing: 6px;
-            color: rgba(255,255,255,0.12);
-            animation: splashFade 1.3s cubic-bezier(0.22,1,0.36,1) forwards;
-        }
-        @keyframes splashFade {
-            0% { opacity: 0; transform: scale(0.92); }
-            35% { opacity: 1; transform: scale(1); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-        @keyframes splashOut {
-            0% { opacity: 1; }
-            100% { opacity: 0; visibility: hidden; }
-        }
+/* ── newsprint scraps ── */
+.clip { position: relative; isolation: isolate; color: #1c1a17; font: 400 10.5px/1.5 Song, Georgia, serif; text-align: justify; padding: 14px 16px 16px; }
+.clip::before { content: ""; position: absolute; inset: -5px; z-index: -1; background: var(--news) var(--grain2); filter: url(#torn) drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.clip .mh { font: 900 19px/1 Georgia, "Times New Roman", serif; letter-spacing: .02em; text-align: center; border-top: 3px double #1c1a17; border-bottom: 1px solid #1c1a17; padding: 5px 0 4px; margin-bottom: 6px; }
+.clip .dl { display: flex; justify-content: space-between; font: 8px/1.3 ui-monospace, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid #1c1a17; padding-bottom: 3px; margin-bottom: 8px; }
+.clip h4 { font: 900 21px/1.08 Song, Georgia, serif; margin: 0 0 7px; text-align: left; letter-spacing: -.01em; }
+.clip .cols { columns: 2; column-gap: 12px; column-rule: 1px solid rgba(0,0,0,.25); }
+.clip p { margin: 0 0 .6em; }
+.shot { position: relative; isolation: isolate; padding: 8px 8px 10px; }
+.shot::before { content: ""; position: absolute; inset: -4px; z-index: -1; background: var(--news) var(--grain2); filter: url(#torn2) drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.shot figcaption { margin-top: 7px; font: 700 11px/1.35 Song, Georgia, serif; }
+.tape { position: absolute; width: 96px; height: 27px; background: rgba(255,214,10,.8); top: -14px; left: 50%; margin-left: -48px; transform: rotate(-3deg); z-index: 2; }
+.tape.b { background: rgba(35,55,255,.55); transform: rotate(5deg); margin-left: -20px; }
+.tape.p { background: rgba(255,158,203,.8); transform: rotate(-7deg); }
+.stamp { display: inline-block; border: 3px solid var(--red); color: var(--red); padding: .12em .5em .06em; transform: rotate(-7deg); }
 
-        /* ─── Navigation ─── */
-        nav {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            background: rgba(244,243,238,0.78);
-            backdrop-filter: blur(16px) saturate(1.3);
-            -webkit-backdrop-filter: blur(16px) saturate(1.3);
-            border-bottom: 1px solid var(--border);
-            height: var(--nav-h);
-        }
-        nav .container { display: flex; justify-content: space-between; align-items: center; height: var(--nav-h); }
-        nav .logo { font-weight: 500; font-size: 14.5px; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
-        nav .nav-links { display: flex; gap: 28px; list-style: none; }
-        nav .nav-links a {
-            text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 450;
-            transition: color 0.2s; position: relative;
-        }
-        nav .nav-links a::after {
-            content: ''; position: absolute; bottom: -2px; left: 0;
-            width: 0; height: 1.5px; background: var(--accent); transition: width 0.25s ease;
-        }
-        nav .nav-links a:hover { color: var(--text); }
-        nav .nav-links a:hover::after { width: 100%; }
+/* ── 01 cover ── */
+.cover { height: 100svh; min-height: 640px; background: var(--yellow); overflow: hidden; padding: 14px var(--pad) 0; }
+.strip { display: flex; justify-content: space-between; gap: 1em; border-bottom: 3px solid var(--ink); padding: 0 0 8px; }
+.mast { margin: .05em 0 0 -.02em; font-size: 17.4vw; line-height: .84; white-space: nowrap; position: relative; z-index: 1; }
+.mast b { font-weight: 400; color: var(--red); }
+.sun { position: absolute; right: 12vw; top: 24vh; width: min(40vw, 78vh); aspect-ratio: 1; border-radius: 50%; background: var(--red); }
+.sun::after { content: ""; position: absolute; inset: 0; border-radius: 50%; color: var(--ink);
+  background-image: radial-gradient(circle, currentColor 30%, transparent 32%); background-size: 11px 11px;
+  -webkit-mask-image: linear-gradient(200deg, #000 5%, transparent 55%); mask-image: linear-gradient(200deg, #000 5%, transparent 55%); }
+.star { position: absolute; right: 15vw; bottom: -2vh; height: 80vh; width: auto; max-width: none; z-index: 3;
+  filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 6px 0 rgba(14,14,14,.9)); }
+.cover .clip, .cover .shot { position: absolute; }
+.c-en { left: 42.5vw; bottom: 4vh; width: 250px; transform: rotate(4deg); z-index: 2; }
+.c-band { right: 2.6vw; bottom: 15vh; width: 13.5vw; transform: rotate(6deg); z-index: 4; }
+.cn { position: absolute; right: calc(var(--pad) + 22px); top: 31vh; z-index: 4; writing-mode: vertical-rl; font: 900 clamp(40px, 6.2vw, 104px)/1 Song, serif; letter-spacing: .06em; }
+.seal { position: absolute; right: calc(var(--pad) + 26px); bottom: 4vh; z-index: 5; width: 58px; height: 58px; background: var(--red); color: #fff;
+  font: 900 34px/58px Song, serif; text-align: center; transform: rotate(-5deg); animation: stamp .5s .5s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes stamp { from { transform: rotate(-14deg) scale(2.2); opacity: 0; } }
+.lines { position: absolute; left: var(--pad); bottom: 4vh; width: min(37vw, 540px); z-index: 4; }
+.lines h2 { margin: 0 0 .5em; font-size: clamp(24px, 3.1vw, 52px); line-height: 1.24; }
+.toc { position: relative; isolation: isolate; padding: 10px 16px 6px; transform: rotate(-1deg); }
+.toc::before { content: ""; position: absolute; inset: -4px; z-index: -1; background: var(--news) var(--grain2); filter: url(#torn) drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.toc .mh2 { display: flex; justify-content: space-between; border-bottom: 3px double var(--ink); padding-bottom: 4px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li + li { border-top: 1px solid rgba(0,0,0,.45); }
+.toc a { display: flex; justify-content: space-between; gap: 1em; align-items: baseline; padding: .36em 0; text-decoration: none; font-weight: 700; transition: padding .25s; }
+.toc a:hover { padding-left: .7em; background: var(--ink); color: var(--yellow); }
+.tag { position: absolute; z-index: 5; font-size: clamp(17px, 2vw, 32px); white-space: nowrap; }
+.tag.t1 { right: 37vw; top: 47vh; transform: rotate(-7deg); }
+.tag.t2 { right: 3vw; bottom: 9.5vh; transform: rotate(4deg); font-size: clamp(14px, 1.5vw, 24px); }
 
-        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; background: none; border: none; padding: 4px; }
-        .hamburger span { display: block; width: 20px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.25s; }
+/* ── ticker ── */
+.ticker { background: var(--ink); color: var(--yellow); overflow: hidden; white-space: nowrap; padding: .28em 0 .2em; font-size: clamp(20px, 2.6vw, 40px); }
+.ticker div { display: inline-block; animation: run 38s linear infinite; }
+.ticker span { padding-right: .6em; }
+.ticker em { font-style: normal; color: var(--red); padding-right: .6em; }
+@keyframes run { to { transform: translateX(-50%); } }
 
-        /* ─── Sections ─── */
-        section { padding: 100px 0; }
-        .section-title {
-            font-size: 12.5px; font-weight: 600; color: var(--muted-light);
-            text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 36px;
-        }
+/* ── spreads ── */
+.spread { padding-left: var(--pad); padding-right: var(--pad); padding-bottom: clamp(56px, 8vw, 120px); }
+.spread > .gap { height: clamp(40px, 6vw, 90px); }
+.head { margin: 0 0 .5em; font-size: clamp(46px, 9.4vw, 160px); line-height: 1.12; }
 
-        /* ─── Hero ─── */
-        #hero {
-            min-height: 100vh; display: flex; align-items: center;
-            padding: 0; position: relative; overflow: hidden;
-        }
-        #hero .hero-bg {
-            position: absolute; top: -40%; right: -15%;
-            width: 700px; height: 700px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(193,95,60,0.04) 0%, transparent 65%);
-            pointer-events: none;
-        }
-        #hero .hero-inner { display: flex; align-items: center; gap: 56px; width: 100%; padding: 120px 0 0; position: relative; }
-        #hero .photo-frame {
-            flex-shrink: 0; width: 210px; height: 210px; border-radius: 50%;
-            background: var(--accent-light);
-            border: 2px solid var(--border); overflow: hidden; position: relative;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-        #hero .photo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        #hero .photo-frame:hover { transform: scale(1.02); box-shadow: 0 24px 48px rgba(193,95,60,0.10); }
-        #hero .hero-text { flex: 1; min-width: 0; }
-        #hero .hero-text .greeting { font-size: 14px; color: var(--muted-light); font-weight: 450; letter-spacing: 0.3px; margin-bottom: 3px; }
-        #hero .hero-text .name-en { font-size: 44px; font-weight: 620; letter-spacing: -1.2px; line-height: 1.12; color: var(--text); }
-        #hero .hero-text .name-cn { font-family: 'Noto Serif SC', serif; font-size: 27px; font-weight: 400; color: var(--muted); margin-top: 3px; }
-        #hero .hero-text .tagline { font-size: 16px; color: var(--muted); margin-top: 14px; line-height: 1.6; max-width: 420px; }
-        #hero .hero-links { margin-top: 22px; display: flex; gap: 20px; flex-wrap: wrap; }
-        #hero .hero-links a {
-            color: var(--muted); font-size: 13.5px; text-decoration: none;
-            display: inline-flex; align-items: center; gap: 7px;
-            transition: color 0.2s; padding: 6px 0; border-bottom: 1px solid transparent;
-        }
-        #hero .hero-links a i { font-size: 14px; }
-        #hero .hero-links a:hover { color: var(--accent); border-bottom-color: var(--accent-light); }
+/* ── 02 profile ── */
+#profile { background: var(--paper); }
+.profile { display: grid; grid-template-columns: 5fr 7fr; gap: 5vw; align-items: start; }
+.lede { font: 900 clamp(28px, 3.5vw, 58px)/1.16 Song, serif; margin: 0; letter-spacing: -.01em; }
+.lede mark { color: inherit; padding: 0 .06em; background: linear-gradient(transparent 22%, var(--pink) 22% 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.snap { width: 66%; margin: 3.4em 0 0 6%; transform: rotate(-3deg); }
+.snap .dot { position: absolute; right: -34px; top: -30px; width: 92px; height: 92px; border-radius: 50%; background: var(--red); color: #fff; z-index: 3;
+  display: grid; place-items: center; text-align: center; transform: rotate(14deg); font-size: 19px; line-height: 1; }
+.bio { columns: 2; column-gap: 2.4em; }
+.bio p:first-child::first-letter { font: 400 5.1em/.74 Disp, Impact, sans-serif; float: left; color: var(--red); padding: .06em .08em 0 0; }
+.facts { margin-top: 2.2em; border: 3px solid var(--ink); padding: 0 16px; background: #fff; position: relative; transform: rotate(.6deg); }
+.facts::before { content: attr(data-t); position: absolute; top: -.75em; left: 12px; background: var(--ink); color: var(--yellow); padding: 0 .5em; font: 400 15px/1.5 Disp, Impact, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+.facts div { display: grid; grid-template-columns: 8em 1fr; padding: .55em 0; }
+.facts div + div { border-top: 1px dashed var(--ink); }
+.facts dt { align-self: center; }
+.facts dd { margin: 0; font-weight: 700; }
 
-        /* ─── Motto ─── */
-        .hero-motto { text-align: center; padding: 36px 0 48px; width: 100%; }
-        .hero-motto .motto-divider { display: flex; align-items: center; gap: 16px; justify-content: center; margin-bottom: 18px; }
-        .hero-motto .motto-divider::before,
-        .hero-motto .motto-divider::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--border); }
-        .hero-motto .motto-cn { font-family: 'Noto Serif SC', serif; font-size: 22px; font-weight: 400; color: var(--accent); line-height: 1.6; letter-spacing: 3px; }
-        .hero-motto .motto-en { font-size: 14px; color: var(--muted-light); font-style: italic; margin-top: 4px; }
+/* ── 03 papers, work ── */
+#papers { background: #fff; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 4vw; }
+.top .clip { flex: none; width: min(300px, 30vw); transform: rotate(3deg); margin-bottom: 34px; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+.rows li { display: grid; grid-template-columns: 3.2em 1fr 15em; gap: 1.5em; align-items: baseline; padding: 1em .6em; border-bottom: 1px solid var(--ink); transition: background .15s, color .15s; }
+.rows li:hover { background: var(--ink); color: var(--paper); }
+.rows .n { font-family: Disp, Impact, sans-serif; font-size: 1.7em; line-height: 1; color: var(--red); }
+.rows h3 { margin: 0 0 .2em; font-size: 1.22em; line-height: 1.25; font-weight: 700; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.rows li:hover h3 { transform: translateX(10px); }
+.rows .by { font-size: .88em; opacity: .75; margin: 0; }
+.rows .by b { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--red); }
+.rows .st b { display: inline-block; background: var(--yellow); color: var(--ink); padding: .1em .45em; font-weight: 400; margin-bottom: .3em; }
+.rows .st .stamp { font: 400 17px/1.2 Disp, Impact, sans-serif; letter-spacing: .06em; margin-bottom: .35em; }
+.peek { position: fixed; left: 0; top: 0; z-index: 85; width: 340px; pointer-events: none; opacity: 0; background: #fff; padding: 8px 8px 26px; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: opacity .15s; will-change: transform; }
+.peek.on { opacity: 1; }
+.sub { margin: 1.6em 0 .5em; font-size: clamp(34px, 5vw, 80px); line-height: 1.15; }
+.ledger { border-top: 3px solid var(--ink); margin: 0; }
+.ledger div { display: grid; grid-template-columns: 11em 1fr 1.4fr; gap: 1.5em; padding: .85em .6em; border-bottom: 1px solid var(--ink); align-items: baseline; }
+.ledger dt { font-weight: 700; font-size: 1.1em; }
+.ledger dt small { display: block; font-weight: 400; font-size: .82em; opacity: .75; }
+.ledger dd { margin: 0; font-size: .95em; }
+.prints { display: flex; gap: 4vw; align-items: flex-start; margin-top: 3.6em; padding: 0 2vw; }
+.print { position: relative; background: #fff; padding: 10px 10px 12px; box-shadow: 0 6px 18px rgba(0,0,0,.22); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.prints > * { flex: 1; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.prints > :nth-child(1) { transform: rotate(-2.2deg); }
+.prints > :nth-child(2) { transform: rotate(1.8deg) translateY(30px); }
+.prints > :hover { transform: rotate(0) scale(1.02); z-index: 2; }
+.print figcaption { margin-top: 9px; }
+.prints .shot h4 { font: 900 clamp(20px, 2.4vw, 38px)/1.05 Song, Georgia, serif; margin: 2px 0 8px; letter-spacing: -.01em; }
 
-        /* ─── About + Research (side by side) ─── */
-        .about-research {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 36px;
-            align-items: start;
-        }
+/* ── 04 portfolio ── */
+#portfolio { background: var(--blue); color: #fff; padding-left: 0; padding-right: 0; }
+#portfolio > .in { padding: 0 var(--pad); display: grid; grid-template-columns: 7fr 5fr; gap: 4vw; align-items: end; }
+#portfolio .head { margin: 0; }
+#portfolio .say { font-size: 1.12em; font-weight: 700; }
+.film { display: flex; gap: 3vw; overflow-x: auto; padding: 56px var(--pad) 46px; scroll-snap-type: x proximity; cursor: grab; scrollbar-width: none; }
+.film::-webkit-scrollbar { display: none; }
+.film.drag { cursor: grabbing; scroll-snap-type: none; }
+.film a { flex: none; width: min(74vw, 940px); scroll-snap-align: center; box-shadow: 0 14px 34px rgba(0,0,0,.4); transition: transform .35s cubic-bezier(.2,.8,.2,1); background: #fff; position: relative; }
+.film a:nth-child(odd) { transform: rotate(-1.3deg); }
+.film a:nth-child(even) { transform: rotate(1.1deg) translateY(14px); }
+.film a:hover { transform: rotate(0); }
+.film img { width: 100%; aspect-ratio: 1638/1157; pointer-events: none; }
+.bar { display: flex; align-items: center; gap: 1.2em; padding: 0 var(--pad); flex-wrap: wrap; }
+.bar .count { font-family: Disp, Impact, sans-serif; font-size: 2em; line-height: 1; color: var(--yellow); min-width: 3.4em; }
+.bar .track { flex: 1; min-width: 120px; height: 3px; background: rgba(255,255,255,.3); }
+.bar .track i { display: block; height: 100%; width: 14%; background: var(--yellow); }
+.bar a { font-weight: 700; }
 
-        .bio-text { font-size: 16px; line-height: 1.85; color: var(--text); }
-        .bio-text p { margin-bottom: 18px; }
-        .bio-text strong { font-weight: 600; }
+/* ── 05 game ── */
+#game { background: var(--night); color: #f1ecff; }
+.game { display: grid; grid-template-columns: auto 1fr; gap: 4vw; }
+.zh { writing-mode: vertical-rl; font: 900 clamp(48px, 8.4vw, 150px)/1 Song, serif; color: var(--pink); letter-spacing: .04em; margin: 0; }
+#game .head { font-size: clamp(40px, 6.6vw, 112px); margin-bottom: .4em; }
+#game .txt { max-width: 34em; font-size: 1.08em; }
+.stills { position: relative; margin-top: 3em; }
+.stills .scrap { position: absolute; z-index: 0; filter: url(#torn2); }
+.stills .s1 { width: 36%; height: 46%; background: var(--pink); left: -5%; top: -7%; transform: rotate(-8deg); }
+.stills .s2 { width: 30%; height: 38%; background: var(--yellow); right: 4%; top: -11%; transform: rotate(7deg); }
+.stills .s3 { width: 44%; height: 30%; background: var(--blue); left: 30%; bottom: -15%; transform: rotate(-3deg); }
+.stills .print { background: #f1ecff; color: var(--ink); width: 82%; transform: rotate(-1.6deg); z-index: 1; }
+.stills .print + .print { position: absolute; width: 38%; right: 0; bottom: -12%; transform: rotate(4deg); z-index: 2; }
+.stills .print:hover { transform: rotate(0) scale(1.01); }
 
-        .interest-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
-            background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-        }
-        .interest-card { padding: 22px 22px 24px; background: var(--card-bg); transition: all 0.25s ease; cursor: default; }
-        .interest-card:hover { background: var(--accent-light); }
-        .interest-card i { font-size: 16px; color: var(--accent); margin-bottom: 8px; }
-        .interest-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
-        .interest-card p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+/* ── 06 off duty ── */
+#off { background: var(--red); }
+.off { display: grid; grid-template-columns: 8fr 4fr; gap: 4vw; align-items: end; }
+.stage { position: relative; }
+.stage > img { width: 100%; filter: contrast(1.08) saturate(1.15); }
+.stage::after { content: ""; position: absolute; inset: 0; color: var(--ink); mix-blend-mode: multiply; opacity: .5; pointer-events: none;
+  background-image: radial-gradient(circle, currentColor 30%, transparent 32%); background-size: 7px 7px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 45%); mask-image: linear-gradient(to top, #000, transparent 45%); }
+.stage .tag { left: -12px; top: 8%; right: auto; transform: rotate(-6deg); }
+.ticket { position: absolute; right: -26px; bottom: -30px; z-index: 3; width: 210px; background: var(--yellow); color: var(--ink); padding: 10px 14px 8px 44px; transform: rotate(-8deg); box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+.ticket::before { content: ""; position: absolute; left: 30px; top: 0; bottom: 0; border-left: 2px dashed var(--ink); }
+.ticket b { display: block; font: 400 44px/1 Disp, Impact, sans-serif; }
+.notes { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+.notes li { border-bottom: 1px solid var(--ink); padding: .8em 0; }
+.notes b { display: block; font-family: Disp, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.5em; line-height: 1.15; }
 
-        /* ─── Publications (image + content) ─── */
-        .pub-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+/* ── footer ── */
+#end { background: var(--ink); color: var(--paper); padding-bottom: 28px; }
+#end .head { font-size: clamp(30px, 4.4vw, 70px); margin-bottom: .5em; }
+.mail { display: inline-block; font-size: clamp(30px, 7.4vw, 128px); color: var(--yellow); text-decoration: none; overflow-wrap: anywhere;
+  background: linear-gradient(var(--red), var(--red)) 0 100% / 0 .09em no-repeat; transition: background-size .45s cubic-bezier(.2,.8,.2,1); }
+.mail:hover { background-size: 100% .09em; }
+.links { display: flex; flex-wrap: wrap; gap: .4em 2em; margin: 2em 0 3.5em; font-weight: 700; font-size: 1.15em; }
+.end { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1em; border-top: 1px solid rgba(243,240,232,.4); padding-top: 14px; opacity: .8; }
+.end .song { font: 400 14px/1.4 Song, serif; letter-spacing: .1em; text-transform: none; }
 
-        .pub-item {
-            display: flex; gap: 28px; padding: 0;
-            border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-            transition: all 0.25s ease; background: var(--card-bg);
-        }
-        .pub-item:hover { border-color: var(--accent); box-shadow: 0 6px 20px rgba(193,95,60,0.07); }
-
-        .pub-cover {
-            flex-shrink: 0; width: 200px; min-height: 200px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            position: relative; overflow: hidden;
-        }
-        .pub-cover i { font-size: 40px; color: rgba(255,255,255,0.85); z-index: 1; }
-        .pub-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-        .pub-cover .cover-label {
-            font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.7);
-            letter-spacing: 1.5px; text-transform: uppercase; z-index: 1; margin-top: 10px;
-        }
-        .pub-cover .cover-pattern {
-            position: absolute; inset: 0; opacity: 0.15;
-            background-image:
-                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.3) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 40%);
-        }
-
-        .pub-cover.c1 { background: linear-gradient(145deg, #1a2a3a, #2d4a5a); }
-        .pub-cover.c2 { background: linear-gradient(145deg, #2a1a3a, #4a2a6a); }
-
-        .pub-body { flex: 1; min-width: 0; padding: 26px 28px 26px 0; }
-        .pub-body .pub-title { font-weight: 600; font-size: 16px; margin-bottom: 5px; line-height: 1.4; }
-        .pub-body .pub-authors { font-size: 14px; color: var(--muted); margin-bottom: 3px; }
-        .pub-body .pub-venue { font-size: 13.5px; color: var(--accent); font-weight: 500; }
-        .pub-body .pub-note { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 2px; }
-        .pub-body .pub-tag { display: inline-block; font-size: 11.5px; font-weight: 500; padding: 2px 10px; border-radius: 20px; margin-top: 8px; }
-        .pub-tag.accepted { background: #e8f0e4; color: #4a6a3a; }
-        .pub-tag.pending { background: #f5ede4; color: #8a6a3a; }
-
-        /* ─── Projects ─── */
-        .proj-list { display: flex; flex-direction: column; gap: 16px; }
-
-        .proj-item {
-            display: flex; gap: 24px; padding: 0;
-            border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-            transition: all 0.25s ease; background: var(--card-bg);
-        }
-        .proj-item:hover { border-color: var(--accent-blue); box-shadow: 0 6px 20px rgba(106,155,204,0.07); }
-
-        .proj-cover {
-            flex-shrink: 0; width: 180px; min-height: 180px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            position: relative; overflow: hidden;
-        }
-        .proj-cover i { font-size: 34px; color: rgba(255,255,255,0.85); z-index: 1; }
-        .proj-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-        .proj-cover .cover-label {
-            font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,0.65);
-            letter-spacing: 1.2px; text-transform: uppercase; z-index: 1; margin-top: 8px;
-        }
-        .proj-cover .cover-pattern {
-            position: absolute; inset: 0; opacity: 0.12;
-            background-image:
-                radial-gradient(circle at 30% 70%, rgba(255,255,255,0.25) 0%, transparent 45%);
-        }
-
-        .proj-cover.p1 { background: linear-gradient(145deg, #3a2a2a, #5a3a3a); }
-        .proj-cover.p2 { background: linear-gradient(145deg, #3a3a2a, #5a5a3a); }
-        .proj-cover.p3 { background: linear-gradient(145deg, #1a3a2a, #2a5a4a); }
-        .proj-cover.p4 { background: linear-gradient(145deg, #2a2a4a, #3a3a6a); }
-
-        .proj-body { flex: 1; min-width: 0; padding: 20px 24px 20px 0; }
-        .proj-body .proj-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 3px; }
-        .proj-body .proj-header h3 { font-size: 16px; font-weight: 600; }
-        .proj-body .proj-header .proj-date { font-size: 13px; color: var(--muted-light); white-space: nowrap; flex-shrink: 0; font-weight: 450; }
-        .proj-body .proj-role { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
-        .proj-body .proj-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
-        .proj-body .proj-desc ul { list-style: none; padding: 0; }
-        .proj-body .proj-desc ul li { position: relative; padding-left: 16px; margin-bottom: 4px; }
-        .proj-body .proj-desc ul li::before { content: "–"; position: absolute; left: 0; color: var(--accent-blue); }
-        .proj-body .proj-tag {
-            display: inline-block; font-size: 11px; font-weight: 500;
-            padding: 2px 10px; border-radius: 20px; margin-top: 6px;
-            background: #e8eff5; color: #4a6a8a;
-        }
-
-        /* ─── Entrepreneurship (image card) ─── */
-        .ent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-
-        .ent-card {
-            border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-            transition: all 0.25s ease; background: var(--card-bg);
-        }
-        .ent-card:hover { border-color: var(--accent); box-shadow: 0 8px 28px rgba(193,95,60,0.07); transform: translateY(-4px); }
-
-        .ent-cover {
-            width: 100%; height: 160px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            position: relative; overflow: hidden;
-        }
-        .ent-cover i { font-size: 40px; color: rgba(255,255,255,0.85); z-index: 1; }
-        .ent-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-        .ent-cover .cover-label {
-            font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,0.65);
-            letter-spacing: 2px; text-transform: uppercase; z-index: 1; margin-top: 8px;
-        }
-        .ent-cover .cover-pattern {
-            position: absolute; inset: 0; opacity: 0.12;
-            background-image:
-                radial-gradient(circle at 70% 30%, rgba(255,255,255,0.2) 0%, transparent 40%),
-                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 35%);
-        }
-        .ent-cover.e1 { background: linear-gradient(145deg, #1a2a3a, #2d4a5a); }
-        .ent-cover.e2 { background: linear-gradient(145deg, #3a2a3a, #5a3a5a); }
-
-        .ent-body { padding: 22px 24px 26px; }
-        .ent-body h3 { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
-        .ent-body .ent-role { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
-        .ent-body .ent-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
-        .ent-body .ent-desc ul { list-style: none; padding: 0; }
-        .ent-body .ent-desc ul li { position: relative; padding-left: 16px; margin-bottom: 4px; }
-        .ent-body .ent-desc ul li::before { content: "–"; position: absolute; left: 0; color: var(--accent); }
-        .ent-body .ent-date { font-size: 13px; color: var(--muted-light); margin-top: 12px; font-weight: 450; }
-
-        /* ─── More about Me ─── */
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-        .gallery-card {
-            border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-            transition: all 0.25s ease; background: var(--card-bg);
-        }
-        .gallery-card:hover {
-            border-color: var(--accent); box-shadow: 0 6px 20px rgba(193,95,60,0.06); transform: translateY(-3px);
-        }
-        .gallery-card .card-img {
-            width: 100%; height: 120px; display: flex; align-items: center; justify-content: center;
-            font-size: 28px; color: var(--accent); background: var(--accent-light); overflow: hidden; position: relative;
-        }
-        .gallery-card .card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-        .gallery-card .card-body { padding: 14px 18px 18px; }
-        .gallery-card .card-body h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
-        .gallery-card .card-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
-
-        /* ─── Footer ─── */
-        footer { text-align: center; padding: 40px 0; font-size: 13px; color: var(--muted-light); border-top: 1px solid var(--border); }
-
-        /* ─── Animations ─── */
-        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-        .reveal-d1 { transition-delay: 0.08s; }
-        .reveal-d2 { transition-delay: 0.16s; }
-        .reveal-d3 { transition-delay: 0.24s; }
-        .reveal-d4 { transition-delay: 0.32s; }
-
-        .load-in { opacity: 0; transform: translateY(28px); }
-        .load-in.ld-0 { animation: loadUp 0.7s cubic-bezier(0.22,1,0.36,1) 1.4s forwards; }
-        .load-in.ld-1 { animation: loadUp 0.7s cubic-bezier(0.22,1,0.36,1) 1.5s forwards; }
-        .load-in.ld-2 { animation: loadUp 0.7s cubic-bezier(0.22,1,0.36,1) 1.6s forwards; }
-        .load-in.ld-3 { animation: loadUp 0.7s cubic-bezier(0.22,1,0.36,1) 1.7s forwards; }
-        .load-in.ld-4 { animation: loadUp 0.7s cubic-bezier(0.22,1,0.36,1) 1.8s forwards; }
-        .load-in.ld-5 { animation: loadUp 0.7s cubic-bezier(0.22,1,0.36,1) 1.9s forwards; }
-        .load-in.ld-6 { animation: loadUp 0.7s cubic-bezier(0.22,1,0.36,1) 2.2s forwards; }
-
-        @keyframes loadUp {
-            0% { opacity: 0; transform: translateY(28px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-        #hero .photo-frame { animation: float 6s ease-in-out infinite 1.8s; }
-
-        /* ─── Responsive ─── */
-        @media (max-width: 820px) {
-            #hero .hero-inner { flex-direction: column; text-align: center; gap: 28px; padding-top: 100px; }
-            #hero .hero-text .tagline { max-width: 100%; margin-left: auto; margin-right: auto; }
-            #hero .hero-links { justify-content: center; }
-            .about-research { grid-template-columns: 1fr; }
-            .ent-grid { grid-template-columns: 1fr; }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-            .pub-item { flex-direction: column; }
-            .pub-cover { width: 100%; min-height: 140px; }
-            .pub-body { padding: 20px 24px; }
-            .proj-item { flex-direction: column; }
-            .proj-cover { width: 100%; min-height: 130px; }
-            .proj-body { padding: 16px 20px; }
-            .proj-body .proj-header { flex-direction: column; gap: 2px; }
-        }
-
-        @media (max-width: 640px) {
-            #hero .hero-text .name-en { font-size: 30px; }
-            #hero .hero-text .name-cn { font-size: 22px; }
-            #hero .photo-frame { width: 150px; height: 150px; font-size: 44px; }
-            .gallery-grid { grid-template-columns: 1fr; }
-            .hero-motto .motto-cn { font-size: 18px; }
-            section { padding: 60px 0; }
-
-            nav .nav-links {
-                position: fixed; top: var(--nav-h); left: 0; right: 0;
-                background: rgba(244,243,238,0.98); backdrop-filter: blur(16px);
-                flex-direction: column; padding: 20px 28px; gap: 16px;
-                border-bottom: 1px solid var(--border); display: none;
-            }
-            nav .nav-links.open { display: flex; }
-            .hamburger { display: flex; }
-        }
-    </style>
+/* ── small screens ── */
+@media (max-width: 820px) {
+  body { font-size: 16px; }
+  .folio { display: none; }
+  .cover { height: auto; min-height: 0; padding-bottom: 26px; }
+  .sun { right: 2vw; top: 30vw; width: 78vw; }
+  .star { position: relative; right: auto; bottom: auto; height: auto; width: 68vw; margin: 8vw 0 0 3vw; }
+  .cn { top: 34vw; right: var(--pad); font-size: 10vw; }
+  .seal { bottom: auto; top: 72vw; right: calc(var(--pad) + 2px); width: 44px; height: 44px; font-size: 26px; line-height: 44px; }
+  .tag.t1 { right: auto; left: 3vw; top: 62vw; } .tag.t2 { right: 4vw; bottom: auto; top: 112vw; font-size: 17px; }
+  .c-en { display: none; }
+  .c-band { width: 30vw; right: 3vw; top: 84vw; bottom: auto; }
+  .lines { position: relative; left: auto; bottom: auto; width: auto; margin-top: 18px; }
+  .lines h2 { font-size: 9.4vw; }
+  .profile, #portfolio > .in, .game, .off { grid-template-columns: 1fr; }
+  .bio { columns: 1; }
+  .snap { width: 78%; margin-bottom: 2.4em; }
+  .top { display: block; } .top .clip { width: 84%; margin: 0 0 34px 6%; }
+  .rows li { grid-template-columns: 2.2em 1fr; gap: .8em; }
+  .rows .st { grid-column: 2; }
+  .ledger div { grid-template-columns: 1fr; gap: .2em; }
+  .prints { flex-direction: column; gap: 40px; }
+  .prints > * { flex: none; width: 100%; }
+  .prints > :nth-child(2) { transform: rotate(1.8deg); }
+  .zh { writing-mode: horizontal-tb; font-size: 12vw; }
+  .stills .print { width: 100%; } .stills .print + .print { position: relative; width: 70%; margin: -8% 0 0 auto; bottom: auto; }
+  .ticket { right: 6px; bottom: -40px; }
+  .notes { margin-top: 30px; }
+  .peek { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker div, .seal { animation: none; }
+  * { transition: none !important; }
+}
+</style>
 </head>
 <body>
 
-<div id="splash"><div class="splash-mark">CL</div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="torn" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="torn2" x="-5%" y="-8%" width="110%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".02 .05" numOctaves="4" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="G" yChannelSelector="R"/></filter>
+</svg>
 
-<nav>
-    <div class="container">
-        <a href="#hero" class="logo">Chenying Lin</a>
-        <button class="hamburger" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">
-            <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-links">
-            <li><a href="#about-research">About</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#entrepreneurship">Build</a></li>
-            <li><a href="#more">More</a></li>
-            <li><a href="resume.html">CV</a></li>
-            <li><a href="portfolio_artbook_en.html">Portfolio</a></li>
-            <li><a href="writing.html">Writings</a></li>
-        </ul>
-    </div>
+<nav class="folio" aria-label="Sections">
+  <a href="#cover">01</a><a href="#profile">02</a><a href="#papers">03</a><a href="#portfolio">04</a><a href="#game">05</a><a href="#off">06</a>
 </nav>
 
-<!-- ─── Hero + Motto ─── -->
-<section id="hero">
-    <div class="hero-bg"></div>
-    <div class="container" style="display:flex;flex-direction:column;width:100%;">
-        <div class="hero-inner">
-            <div class="photo-frame">
-                <img src="media/profile.jpg" alt="Chenying Lin" style="opacity:1!important;display:block!important;">
-            </div>
-            <div class="hero-text">
-                <div class="greeting load-in ld-1">Hello, I'm</div>
-                <h1 class="name-en load-in ld-2">Chenying Lin</h1>
-                <div class="name-cn load-in ld-3">林晨颖</div>
-                <div class="tagline load-in ld-4">
-                    B.A. Sociology, Wuhan University<br>
-                    <span style="color:var(--muted-light);">Vibe Coding Full-stack Engineer · Co-founder · Builder</span>
-                </div>
-                <div class="hero-links load-in ld-5">
-                    <a href="mailto:birdy_lin@whu.edu.cn"><i class="far fa-envelope"></i> birdy_lin@whu.edu.cn</a>
-                    <a href="https://birdy-lin.github.io" target="_blank"><i class="fas fa-globe"></i> birdy-lin.github.io</a>
-                    <a href="https://github.com/Birdy-Lin" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                    <a href="resume.html"><i class="far fa-file-lines"></i> CV</a>
-                    <a href="portfolio_artbook_en.html"><i class="far fa-images"></i> Portfolio</a>
-                    <a href="writing.html"><i class="far fa-pen-to-square"></i> Writings</a>
-                </div>
-            </div>
-        </div>
-        <div class="hero-motto load-in ld-6">
-            <div class="motto-divider"></div>
-            <div class="motto-cn">已识乾坤大，犹怜草木青</div>
-            <div class="motto-en">"Having seen the vastness of the world, still tenderly care for the grass beneath."</div>
-        </div>
+<!-- 01 ─────────────────────────────────────────── -->
+<header class="page cover" id="cover">
+  <div class="strip m"><span>Vol. 21</span><span>Wuhan / Xiamen</span><span>December 2026</span></div>
+  <h1 class="mast d">Chenying <b>Lin</b></h1>
+
+  <div class="sun" data-depth="-14"></div>
+
+  <div class="clip c-en" data-depth="7" aria-hidden="true">
+    <div class="mh">The Chenying Times</div>
+    <div class="dl"><span>Vol. 21</span><span>Late edition</span><span>Wuhan</span></div>
+    <h4>Five papers ask one question</h4>
+    <div class="cols">
+      <p>Can a language model stand in for a person? In one study, agents that talked to each other did better than agents left to think alone, but no better than agents handed a placebo conversation.</p>
+      <p>Another builds a harness that keeps an agent from falling over halfway through an engineering simulation. Continued on p. 03.</p>
     </div>
+  </div>
+
+  <img class="star" data-depth="10" src="assets/cut-rugby.png" width="780" height="1215" alt="Chenying Lin in a Wuhan University flag football jersey, number 44, holding a football">
+  <div class="cn" lang="zh" data-depth="-6">林晨颖</div>
+  <figure class="shot c-band" data-depth="16" aria-hidden="true"><i class="tape p"></i><img src="assets/ht-band.jpg" width="700" height="636" alt=""></figure>
+  <div class="seal" lang="zh" aria-hidden="true">林</div>
+  <span class="tag t1 d ransom" data-seed="3">Builds agents</span>
+  <span class="tag t2 d ransom" data-seed="6">Fronts a band</span>
+
+  <div class="lines">
+    <h2 class="d ransom" data-seed="1">The sociologist<br>who builds<br>the machines</h2>
+    <div class="toc">
+      <div class="mh2 m"><span>Inside this issue</span><span>21</span></div>
+      <ol>
+        <li><a href="#profile"><span>Eight months with delivery riders, then the keyboard</span><span class="m">p. 02</span></a></li>
+        <li><a href="#papers"><span>Five papers: can an agent stand in for a person?</span><span class="m">p. 03</span></a></li>
+        <li><a href="#portfolio"><span>Human factors, in seven sheets</span><span class="m">p. 04</span></a></li>
+        <li><a href="#game"><span>A game about the fear of turning eighteen</span><span class="m">p. 05</span></a></li>
+        <li><a href="#off"><span>A guitar, a stage, and jersey No. 44</span><span class="m">p. 06</span></a></li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<!-- 02 ─────────────────────────────────────────── -->
+<section class="page spread torn e1" id="profile">
+  <div class="ticker d" aria-hidden="true" style="margin: 0 calc(var(--pad) * -1)"><div>
+    <span>Sociology</span><em>/</em><span>Agents</span><em>/</em><span>Fieldwork</span><em>/</em><span>Simulation</span><em>/</em><span>Games</span><em>/</em><span>Guitar</span><em>/</em><span>Flag football</span><em>/</em><span>Sociology</span><em>/</em><span>Agents</span><em>/</em><span>Fieldwork</span><em>/</em><span>Simulation</span><em>/</em><span>Games</span><em>/</em><span>Guitar</span><em>/</em><span>Flag football</span><em>/</em>
+  </div></div>
+  <div class="gap"></div>
+  <div class="profile">
+    <div>
+      <p class="lede">I study sociology and build AI agents. Mostly I want to know <mark>when a machine can stand in for a person</mark>, and when it can't.</p>
+      <figure class="shot snap">
+        <i class="tape"></i>
+        <span class="dot d">Live<br>demo</span>
+        <img src="assets/ht-talk.jpg" width="900" height="982" loading="lazy" alt="Chenying Lin speaking into a microphone, printed as a newspaper halftone">
+        <figcaption>The author, presenting at a demo day.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <div class="bio">
+        <p>I grew up in Xiamen and came to Wuhan University in 2023 to study sociology. My first real project was fieldwork: eight months with food-delivery riders, asking how a dispatch algorithm they cannot see decides their day. It won a national third prize, but what stayed with me was a question about who a system answers to.</p>
+        <p>Then I learned to compute. With Weigang Gong I ran NLP over about 170,000 court judgments on bride-price disputes. After that I wanted the tool itself, so I spent half a year in companies building agents, shipped one product alone in a week, and co-founded Shanghai Ultradimension Technology, where we make agents that run engineering simulation without falling over.</p>
+        <p>Now I work in the Cognitive Language and Information Lab on LLM-based social simulation: whether agents that talk to each other predict what people will think after a discussion any better than agents that don't. So far, mostly not.</p>
+      </div>
+      <dl class="facts" data-t="Classified" id="facts">
+        <div><dt class="m">School</dt><dd>Wuhan University, Sociology, class of 2027</dd></div>
+        <div><dt class="m">Advisors</dt><dd>Weigang Gong, Qianqian Xie</dd></div>
+        <div><dt class="m">Company</dt><dd>Shanghai Ultradimension Technology, co-founder &amp; COO</dd></div>
+        <div><dt class="m">Read more</dt><dd><a href="resume.html">CV</a> &nbsp;/&nbsp; <a href="writing.html">Writing</a> &nbsp;/&nbsp; <a href="https://github.com/Birdy-Lin">GitHub</a></dd></div>
+      </dl>
+    </div>
+  </div>
 </section>
 
-<!-- ─── About + Research (side by side) ─── -->
-<section id="about-research">
-    <div class="container">
-        <h2 class="section-title reveal">About</h2>
-        <div class="about-research">
-            <div class="bio-text reveal reveal-d1">
-                <p>
-                    I am a Sociology student at <strong>Wuhan University</strong> whose work sits at the
-                    intersection of <strong>computational social science</strong>,
-                    <strong>human-computer interaction</strong>, and <strong>LLM-based social simulation</strong>.
-                    I ask how technology reshapes what people can do—and how we can model those dynamics computationally.
-                </p>
-                <p>
-                    I am also a builder: an AI product lead shipping production systems, a co-founder of an
-                    NVIDIA Inception-certified startup, an indie game writer with 200,000 words of narrative,
-                    and an engineer who delivers end-to-end. The best social science, I believe, is done with
-                    one hand on the theory and the other on the keyboard.
-                </p>
-            </div>
-            <div>
-                <h3 style="font-size:12.5px;font-weight:600;color:var(--muted-light);text-transform:uppercase;letter-spacing:1.4px;margin-bottom:14px;">Research Interests</h3>
-                <div class="interest-grid">
-                    <div class="interest-card reveal reveal-d2">
-                        <i class="fas fa-users"></i>
-                        <h3>Computational Sociology</h3>
-                        <p>Text mining, topic modeling, and agent-based modeling to study social phenomena at scale.</p>
-                    </div>
-                    <div class="interest-card reveal reveal-d2">
-                        <i class="fas fa-robot"></i>
-                        <h3>LLM-based Social Simulation</h3>
-                        <p>LLM-driven agents with steerable personality traits to simulate social dynamics and sociotechnical futures.</p>
-                    </div>
-                    <div class="interest-card reveal reveal-d3">
-                        <i class="fas fa-hand-pointer"></i>
-                        <h3>Human-Computer Interaction</h3>
-                        <p>How AI-mediated tools reshape human capabilities, labor processes, and knowledge work.</p>
-                    </div>
-                    <div class="interest-card reveal reveal-d3">
-                        <i class="fas fa-cogs"></i>
-                        <h3>AI Agent Engineering</h3>
-                        <p>Reliable, domain-specific AI agents for engineering automation and industrial applications.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="insight reveal reveal-d2" style="margin-top:36px;padding:20px 24px;background:var(--accent-light);border-radius:10px;font-style:italic;font-size:15px;color:var(--accent);border-left:3px solid var(--accent);">
-            From sociological imagination to computational implementation — bridging the gap between understanding society and engineering its digital twin.
-        </div>
+<!-- 03 ─────────────────────────────────────────── -->
+<section class="page spread torn e2" id="papers">
+  <div class="gap"></div>
+  <div class="top">
+    <h2 class="head d ransom" data-seed="2">Papers</h2>
+    <div class="clip" aria-hidden="true">
+      <div class="dl"><span>Science</span><span>p. 03</span></div>
+      <h4>Does talking help? Mostly not.</h4>
+      <p>Agents that discuss beat agents that think alone. They do not beat agents given a placebo conversation, and none of them beat the real human record.</p>
     </div>
+  </div>
+  <ol class="rows">
+    <li data-fig="assets/fig-cax.jpg">
+      <span class="n">1</span>
+      <div><h3><a href="https://arxiv.org/abs/2605.15218">CAX-Agent: A Lightweight Agent Harness for Reliable APDL Automation</a></h3>
+        <p class="by"><b>Chenying Lin</b>, Yichen Hai, Yi He, Ran Wang, Liang Yu</p></div>
+      <div class="st m"><span class="stamp">Accepted</span><br>NCCA 2026</div>
+    </li>
+    <li>
+      <span class="n">2</span>
+      <div><h3>Polytropos: What Do Vision-Language Model Descriptions Make of a Cultural Object?</h3>
+        <p class="by">Yuechen Jiang, Enze Zhang, Yuyan Wang, Mohsinul Kabir, <b>Chenying Lin</b>, et al.</p></div>
+      <div class="st m"><b>Under review</b><br>CVPR 2027</div>
+    </li>
+    <li>
+      <span class="n">3</span>
+      <div><h3><a href="https://arxiv.org/abs/2604.07338">Appear2Meaning: A Cross-Cultural Benchmark for Structured Cultural Metadata Inference from Images</a></h3>
+        <p class="by">Yuechen Jiang, Enze Zhang, Mohsinul Kabir, <b>Chenying Lin</b>, Fengyuan Liu, Qianqian Xie, Sophia Ananiadou</p></div>
+      <div class="st m"><b>Under review</b><br>ACL Rolling Review</div>
+    </li>
+    <li data-fig="assets/fig-lass.jpg">
+      <span class="n">4</span>
+      <div><h3>Explicit Interaction Does Not Automatically Provide Predictive Value in LLM-Agent Social Simulation</h3>
+        <p class="by">Wanying He, Zhentao Li, <b>Chenying Lin</b>, Shengxin Xiao, Yipeng Kang, Min Peng</p></div>
+      <div class="st m"><b>Submitted</b><br>LASS workshop, ACM CIKM 2026</div>
+    </li>
+    <li>
+      <span class="n">5</span>
+      <div><h3>TRACE: Towards Valid Social Simulation by Steering Personality Traits in LLM Agents</h3>
+        <p class="by">Jingchi Yang, <b>Chenying Lin</b>, Ke He, Bin Yang, Mang Ye</p></div>
+      <div class="st m"><b>In preparation</b></div>
+    </li>
+  </ol>
+
+  <h2 class="sub d ransom" data-seed="5">Work</h2>
+  <dl class="ledger">
+    <div><span class="m">May 2026 &ndash; now</span><dt>Cognitive Language and Information Lab<small>Research intern, Wuhan University</small></dt>
+      <dd>Experiments on whether interaction between LLM agents improves prediction of opinions after a discussion. Wrote the multi-agent harness they run on.</dd></div>
+    <div><span class="m">Jan 2026 &ndash; now</span><dt>Shanghai Ultradimension Technology<small>Co-founder, COO</small></dt>
+      <dd>Agents for engineering simulation and manufacturing. NVIDIA Inception Excellent Startup certification. The CAX-Agent paper came out of this.</dd></div>
+    <div><span class="m">Dec 2025 &ndash; Mar 2026</span><dt>Beijing Lingyunshuke<small>Full-stack engineer, intern</small></dt>
+      <dd>Built argoseyes, a social-engineering risk screening tool, alone in one week. Worked on AgentBox, an open-source runtime for coding agents in Docker.</dd></div>
+    <div><span class="m">Sep &ndash; Dec 2025</span><dt>Transn<small>AI R&amp;D intern</small></dt>
+      <dd>Prompt tuning, slide generation and interface design for Transn Xiaoyuan, an agent for small businesses.</dd></div>
+    <div><span class="m">Sep &ndash; Nov 2025</span><dt>Wuhan Huimengxinhe<small>AI product and research lead</small></dt>
+      <dd>Product owner and developer of Merakku, a content tool for social-media marketing, deployed in two business lines.</dd></div>
+  </dl>
+
+  <div class="prints">
+    <figure class="print">
+      <i class="tape"></i>
+      <img src="assets/mindmirror.jpg" width="1200" height="746" loading="lazy" alt="Concept drawing of MindMirror, a desk robot with a display, speakers and wings">
+      <figcaption class="m">MindMirror, a companion with long-term memory. Best Technical Award, IntuitionX hackathon, Jan 2026</figcaption>
+    </figure>
+    <figure class="shot">
+      <i class="tape b"></i>
+      <h4>Student team takes the hardware prize</h4>
+      <img src="assets/ht-award.jpg" width="1000" height="655" loading="lazy" alt="Team on stage receiving the Best Technical Award at IntuitionX, printed as a newspaper halftone">
+      <figcaption>Also: first place, earphone track, AdventureX 2026, for wearables as an agent's senses.</figcaption>
+    </figure>
+  </div>
 </section>
 
-<!-- ─── Publications (with images) ─── -->
-<section id="publications" style="background:var(--card-bg);">
-    <div class="container">
-        <h2 class="section-title reveal">Publications</h2>
-        <ul class="pub-list">
-            <li class="pub-item reveal reveal-d1">
-                <div class="pub-cover c1">
-                    <div class="cover-pattern"></div>
-                    <img src="media/pub-cax.png" alt="CAX-Agent">
-                    <span class="cover-label">Engineering</span>
-                </div>
-                <div class="pub-body">
-                    <div class="pub-title"><a href="https://arxiv.org/abs/2605.15218" target="_blank" style="color:inherit;text-decoration:none;border-bottom:1px solid var(--accent-light);transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--accent-light)'">CAX-Agent: Reliability-Centric APDL Automation via Model-Driven Recovery <i class="fas fa-external-link-alt" style="font-size:12px;color:var(--muted-light);margin-left:4px;"></i></a></div>
-                    <div class="pub-authors"><strong>Chenying Lin</strong>, Yichen Hai, Yi He, Ran Wang, Liang Yu</div>
-                    <div class="pub-venue">ICCMS 2026 &middot; International Conference on Computer Modeling and Simulation</div>
-                    <span class="pub-tag accepted">Accepted &middot; First Author</span>
-                </div>
-            </li>
-            <li class="pub-item reveal reveal-d2">
-                <div class="pub-cover c2">
-                    <div class="cover-pattern"></div>
-                    <img src="media/pub-nips.png" alt="NeurIPS">
-                    <span class="cover-label">AI &amp; Society</span>
-                </div>
-                <div class="pub-body">
-                    <div class="pub-title">Toward Valid Social Simulation through Personality Trait Steering in LLM Agents</div>
-                    <div class="pub-authors">Jingchi Yang, <strong>Chenying Lin</strong>, Ke He, Bin Yang, Mang Ye</div>
-                    <div class="pub-venue">NeurIPS 2026 &middot; Neural Information Processing Systems</div>
-                    <div class="pub-note">Under Review</div>
-                    <span class="pub-tag pending">Under Review &middot; Second Author</span>
-                </div>
-            </li>
-        </ul>
-    </div>
+<!-- 04 ─────────────────────────────────────────── -->
+<section class="page spread torn e3" id="portfolio">
+  <div class="gap"></div>
+  <div class="in">
+    <h2 class="head d ransom" data-seed="7">Human<br>factors</h2>
+    <p class="say">I study how people perceive, judge and act inside complex technical systems: how to lower cognitive load, spot where interaction breaks down, and make AI a collaborator that is understandable, recoverable and worth trusting in a real task.</p>
+  </div>
+  <div class="film" id="film">
+    <a href="portfolio_human_factors_zh.pdf#page=2"><i class="tape"></i><img src="assets/portfolio/p2.jpg" loading="lazy" alt="Portfolio page 2: Mind Mirror, low-burden emotional interaction"></a>
+    <a href="portfolio_human_factors_zh.pdf#page=3"><i class="tape p"></i><img src="assets/portfolio/p3.jpg" loading="lazy" alt="Portfolio page 3: Choose Life, a proactive agent"></a>
+    <a href="portfolio_human_factors_zh.pdf#page=4"><i class="tape"></i><img src="assets/portfolio/p4.jpg" loading="lazy" alt="Portfolio page 4: UX practice, from task to interface"></a>
+    <a href="portfolio_human_factors_zh.pdf#page=5"><i class="tape p"></i><img src="assets/portfolio/p5.jpg" loading="lazy" alt="Portfolio page 5: the independent game Solar Flare Line 3"></a>
+    <a href="portfolio_human_factors_zh.pdf#page=6"><i class="tape"></i><img src="assets/portfolio/p6.jpg" loading="lazy" alt="Portfolio page 6: social context research with large text data"></a>
+    <a href="portfolio_human_factors_zh.pdf#page=7"><i class="tape p"></i><img src="assets/portfolio/p7.jpg" loading="lazy" alt="Portfolio page 7: LLM social simulation as a user research method"></a>
+    <a href="portfolio_human_factors_zh.pdf#page=8"><i class="tape"></i><img src="assets/portfolio/p8.jpg" loading="lazy" alt="Portfolio page 8: CAX, from project delivery to product company"></a>
+  </div>
+  <div class="bar">
+    <span class="count" id="count">1 / 7</span>
+    <span class="track"><i id="prog"></i></span>
+    <span class="m">Drag</span>
+    <a href="portfolio_human_factors_zh.pdf">Full PDF, in Chinese</a>
+    <a href="portfolio_artbook_en.html">AI / HCI portfolio, in English</a>
+  </div>
 </section>
 
-<!-- ─── Projects (4 projects) ─── -->
-<section id="projects">
-    <div class="container">
-        <h2 class="section-title reveal">Projects</h2>
-        <div class="proj-list">
-
-            <div class="proj-item reveal reveal-d1">
-                <div class="proj-cover p1">
-                    <div class="cover-pattern"></div>
-                    <i class="fas fa-gavel"></i>
-                    <span class="cover-label">NLP &amp; Law</span>
-                </div>
-                <div class="proj-body">
-                    <div class="proj-header">
-                        <h3>Computational Text Analysis of Judicial Documents</h3>
-                        <span class="proj-date">2024.12 – 2025.06</span>
-                    </div>
-                    <div class="proj-role">Prof. Gong Wei's Group &middot; School of AI, WHU</div>
-                    <div class="proj-desc">
-                        <ul>
-                            <li>Mined 170,000 Chinese judicial documents on betrothal gift disputes using NLP and cloud big data (GCP); developed an AI-based judgment model.</li>
-                            <li>Co-led "FaXiaoZhi" (JustEase), a legal-domain AI agent built on judicial LLMs for smart governance.</li>
-                        </ul>
-                    </div>
-                    <span class="proj-tag">First Prize, Ziqiang Cup</span>
-                </div>
-            </div>
-
-            <div class="proj-item reveal reveal-d2">
-                <div class="proj-cover p2">
-                    <div class="cover-pattern"></div>
-                    <i class="fas fa-balance-scale"></i>
-                    <span class="cover-label">Field Research</span>
-                </div>
-                <div class="proj-body">
-                    <div class="proj-header">
-                        <h3>Algorithmic Ethics in the Platform Economy</h3>
-                        <span class="proj-date">2024.06 – 2024.09</span>
-                    </div>
-                    <div class="proj-role">Team Lead</div>
-                    <div class="proj-desc">
-                        <ul>
-                            <li>Led fieldwork investigating algorithmic labor control in food delivery platforms through in-depth interviews and participant observation with delivery workers.</li>
-                            <li>Revealed how platform algorithms construct information asymmetries and structure labor processes.</li>
-                        </ul>
-                    </div>
-                    <span class="proj-tag">National Third Prize, Challenge Cup</span>
-                </div>
-            </div>
-
-        </div>
-        <div class="reveal" style="margin-top:28px;text-align:center;font-size:14px;color:var(--muted-light);">
-            ... and more in my <a href="resume.html" style="color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-light);">CV</a>
-        </div>
+<!-- 05 ─────────────────────────────────────────── -->
+<section class="page spread torn e1" id="game">
+  <div class="gap"></div>
+  <div class="game">
+    <p class="zh" lang="zh">太阳耀斑三号线</p>
+    <div>
+      <h2 class="head d ransom" data-seed="4">Solar Flare<br>Line 3</h2>
+      <div class="txt">
+        <p>An independent 2D side-scrolling game about the fear of growing up. An imaginary friend from another planet takes a girl to the sun for her eighteenth birthday, and the world keeps resetting before they get there.</p>
+        <p>I am the lead designer and writer. The script and design documents run past 200,000 words; we have finished two rounds of closed beta. I think the fear it describes is one that people my age across East Asia would recognise.</p>
+      </div>
+      <div class="stills">
+        <i class="scrap s1"></i><i class="scrap s2"></i><i class="scrap s3"></i>
+        <figure class="print"><i class="tape"></i>
+          <img src="assets/game-2.jpg" width="1600" height="900" loading="lazy" alt="Game screenshot: a rabbit-eared character beside a lift in a collaged night-time factory">
+          <figcaption class="m">In-game, 2D demo</figcaption></figure>
+        <figure class="print"><i class="tape p"></i>
+          <img src="assets/game-1.jpg" width="1920" height="1080" loading="lazy" alt="Game menu drawn as an open picture book">
+          <figcaption class="m">The menu is a picture book</figcaption></figure>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- ─── Entrepreneurship (with images) ─── -->
-<section id="entrepreneurship" style="background:var(--card-bg);">
-    <div class="container">
-        <h2 class="section-title reveal">Building</h2>
-        <div class="ent-grid">
-            <div class="ent-card reveal reveal-d1">
-                <div class="ent-cover e1">
-                    <div class="cover-pattern"></div>
-                    <img src="media/startup.png" alt="Transdimensional Equation">
-                    <span class="cover-label">Startup</span>
-                </div>
-                <div class="ent-body">
-                    <h3>Transdimensional Equation Technology</h3>
-                    <div class="ent-role">Co-founder &amp; COO</div>
-                    <div class="ent-desc">
-                        <ul>
-                            <li>Applying AI agents to industrial simulation, firmware flashing, motion control testing, and manufacturing — improving R&amp;D efficiency for smart manufacturing enterprises.</li>
-                            <li>Earned <strong>NVIDIA Inception Excellent Startup Certification</strong>; angel funding in progress.</li>
-                        </ul>
-                    </div>
-                    <div class="ent-date">2026.01 – Present</div>
-                </div>
-            </div>
-            <div class="ent-card reveal reveal-d2">
-                <div class="ent-cover e2">
-                    <div class="cover-pattern"></div>
-                    <img src="media/game.png" alt="Solar Flare Line 3">
-                    <span class="cover-label">Indie Game</span>
-                </div>
-                <div class="ent-body">
-                    <h3>Solar Flare Line 3</h3>
-                    <div class="ent-role">Lead Game Designer &amp; Writer</div>
-                    <div class="ent-desc">
-                        <ul>
-                            <li>Leading a small studio developing a 2D side-scrolling game; authored 200,000+ words of design documents and scripts.</li>
-                            <li>Continuously engaging with game publishers for distribution.</li>
-                        </ul>
-                    </div>
-                    <div class="ent-date">2025.01 – Present</div>
-                </div>
-            </div>
-        </div>
-    </div>
+<!-- 06 ─────────────────────────────────────────── -->
+<section class="page spread torn e2" id="off">
+  <div class="gap"></div>
+  <h2 class="head d ransom" data-seed="8">Off duty</h2>
+  <div class="off">
+    <figure class="stage">
+      <span class="tag d ransom" data-seed="2">Vocals, guitar</span>
+      <img src="assets/band.jpg" width="2000" height="1333" loading="lazy" alt="Chenying Lin singing and playing a white guitar on stage with her band">
+      <div class="ticket m"><span>Admit one</span><b>No. 44</b><span>Flag football, WHU</span></div>
+    </figure>
+    <ul class="notes">
+      <li><b>Music</b>I write and produce my own songs and play in a band. I grew up on music from all over Asia.</li>
+      <li><b>No. 44</b>Flag football for Wuhan University. Runner-up, NFL University Bowl, 2025.</li>
+      <li><b>Teaching</b>Online classes for rural pupils, as a volunteer with the Shenzhen HiH Foundation.</li>
+    </ul>
+  </div>
 </section>
 
-<!-- ─── More about Me (English) ─── -->
-<section id="more">
-    <div class="container">
-        <h2 class="section-title reveal">More about Me</h2>
-        <div class="gallery-grid">
-            <div class="gallery-card reveal reveal-d1">
-                <div class="card-img">
-                    <img src="media/more-band.JPG" alt="Band &amp; Music">
-                    <i class="fas fa-music"></i>
-                </div>
-                <div class="card-body">
-                    <h3>Band &amp; Music Production</h3>
-                    <p>Playing in a band and producing music is my other voice. From arranging to performing, music keeps me sensitive to rhythm and flow — in code as in chords.</p>
-                </div>
-            </div>
-            <div class="gallery-card reveal reveal-d2">
-                <div class="card-img">
-                    <img src="media/more-startup.jpg" alt="Entrepreneurship">
-                    <i class="fas fa-rocket"></i>
-                </div>
-                <div class="card-body">
-                    <h3>Entrepreneurship</h3>
-                    <p>Co-founded an NVIDIA Inception-certified startup applying AI agents to industrial simulation and smart manufacturing. Leading product direction and commercialization.</p>
-                </div>
-            </div>
-            <div class="gallery-card reveal reveal-d3">
-                <div class="card-img">
-                    <img src="media/more-game.jpg" alt="Indie Game">
-                    <i class="fas fa-gamepad"></i>
-                </div>
-                <div class="card-body">
-                    <h3>Indie Game Development</h3>
-                    <p>Leading a studio building "Solar Flare Line 3," a 2D side-scrolling game. Serving as lead game designer and writer with 200,000+ words of narrative.</p>
-                </div>
-            </div>
-            <div class="gallery-card reveal reveal-d1">
-                <div class="card-img">
-                    <img src="media/more-hih.png" alt="HiH Foundation">
-                    <i class="fas fa-hand-holding-heart"></i>
-                </div>
-                <div class="card-body">
-                    <h3>HiH Foundation &middot; Alumni Director</h3>
-                    <p>Serving as alumni director at Shenzhen HiH Foundation. Over 100 hours of volunteer teaching, building a university volunteer community from scratch.</p>
-                </div>
-            </div>
-            <div class="gallery-card reveal reveal-d2">
-                <div class="card-img">
-                    <img src="media/more-rugby.jpg" alt="Rugby">
-                    <i class="fas fa-football-ball"></i>
-                </div>
-                <div class="card-body">
-                    <h3>Rugby</h3>
-                    <p>Provincial rugby champion and NFL University Bowl silver medalist. The grit and teamwork from the field carry into everything I do.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <div class="container">&copy; 2026 Chenying Lin</div>
+<footer class="page spread torn e3" id="end">
+  <div class="gap"></div>
+  <h2 class="head d ransom" data-seed="9">Write to me</h2>
+  <a class="mail d" href="mailto:birdy_lin@whu.edu.cn">birdy_lin@whu.edu.cn</a>
+  <div class="links">
+    <a href="resume.html">CV</a>
+    <a href="https://github.com/Birdy-Lin">GitHub</a>
+    <a href="portfolio_human_factors_zh.pdf">Human factors portfolio</a>
+    <a href="portfolio_artbook_en.html">AI / HCI portfolio</a>
+    <a href="writing.html">Writing</a>
+  </div>
+  <div class="end m">
+    <span class="song" lang="zh">已识乾坤大，犹怜草木青。</span>
+    <span>Set in Anton and Noto Serif SC</span>
+    <span>Updated December 2026</span>
+  </div>
 </footer>
 
-<script>
-    document.querySelectorAll('.nav-links a').forEach(a => {
-        a.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('open'));
-    });
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
 
+<script>
+(function () {
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+
+  /* ── letters cut from different papers ── */
+  function ransom(el) {
+    var seed = +(el.dataset.seed || 1), k = 0, last = -1;
+    var src = el.dataset.src || (el.dataset.src = el.innerHTML);
+    el.setAttribute('aria-label', src.replace(/<br>/g, ' '));
+    el.innerHTML = src.split(/<br>/i).map(function (line) {
+      return line.trim().split(/\s+/).map(function (word) {
+        var out = '';
+        Array.from(word).forEach(function (ch) {
+          var s = (k * 5 + seed * 3 + (k * k) % 3) % 8; if (s === last) s = (s + 3) % 8; last = s;
+          var a = ((k * 37 + seed * 11) % 9) - 4, y = (((k * 13 + seed) % 5) - 2) * .03;
+          out += '<i class="r r' + s + '" style="--a:' + a + 'deg;--y:' + y.toFixed(2) + 'em" aria-hidden="true">' + ch + '</i>'; k++;
+        });
+        return '<span class="w">' + out + '</span>';
+      }).join('');
+    }).join('<br>');
+  }
+
+
+  /* ── cover: collage pieces sit at different depths ── */
+  var cover = document.getElementById('cover'), pieces = cover.querySelectorAll('[data-depth]');
+  if (fine && !calm) cover.addEventListener('pointermove', function (e) {
+    var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    pieces.forEach(function (p) { var d = +p.dataset.depth; p.style.translate = (x * d).toFixed(1) + 'px ' + (y * d).toFixed(1) + 'px'; });
+  });
+
+  /* ── papers: a print of the figure follows the pointer ── */
+  var peek = document.getElementById('peek'), pimg = peek.firstChild, tx = 0, ty = 0, cx = 0, cy = 0, live = false;
+  function follow() {
+    cx += (tx - cx) * .16; cy += (ty - cy) * .16;
+    peek.style.transform = 'translate(' + cx + 'px,' + cy + 'px) rotate(' + ((tx - cx) * .05).toFixed(2) + 'deg)';
+    if (live) requestAnimationFrame(follow);
+  }
+  if (fine) document.querySelectorAll('[data-fig]').forEach(function (row) {
+    row.addEventListener('pointerenter', function (e) { pimg.src = row.dataset.fig; tx = cx = e.clientX + 28; ty = cy = e.clientY - 60; peek.classList.add('on'); if (!live) { live = true; follow(); } });
+    row.addEventListener('pointermove', function (e) { tx = e.clientX + 28; ty = e.clientY - 60; });
+    row.addEventListener('pointerleave', function () { peek.classList.remove('on'); live = false; });
+  });
+
+  /* ── portfolio: drag the strip, count the sheets ── */
+  var film = document.getElementById('film'), count = document.getElementById('count'), prog = document.getElementById('prog');
+  var sheets = film.children, down = false, sx = 0, sl = 0, moved = 0;
+  film.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = film.scrollLeft; });
+  addEventListener('pointermove', function (e) { if (!down) return; moved = Math.abs(e.clientX - sx); if (moved > 4) film.classList.add('drag'); film.scrollLeft = sl - (e.clientX - sx); });
+  addEventListener('pointerup', function () { down = false; film.classList.remove('drag'); });
+  film.addEventListener('click', function (e) { if (moved > 4) e.preventDefault(); }, true);
+  film.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  function tally() {
+    var max = film.scrollWidth - film.clientWidth, t = max ? film.scrollLeft / max : 0;
+    count.textContent = (Math.round(t * (sheets.length - 1)) + 1) + ' / ' + sheets.length;
+    prog.style.width = (100 / sheets.length) + '%'; prog.style.marginLeft = (t * (100 - 100 / sheets.length)) + '%';
+  }
+  film.addEventListener('scroll', tally, { passive: true }); tally();
+
+  /* ── the pile: each page pins when its end reaches the bottom of the window,
+        and the next one is laid on top of it ── */
+  var pages = [].slice.call(document.querySelectorAll('.page')), tops = [], vh = innerHeight;
+  var marks = document.querySelectorAll('.folio a'), busy = false;
+  function layout() {
+    vh = innerHeight; var y = 0;
+    pages.forEach(function (p, i) { var h = p.offsetHeight; tops[i] = y; y += h; p.style.top = Math.min(0, vh - h) + 'px'; p.style.zIndex = i + 1; });
+    paint();
+  }
+  function paint() {
+    busy = false;
+    var s = scrollY, cur = 0;
+    pages.forEach(function (p, i) {
+      if (s + vh / 2 >= tops[i]) cur = i;
+      if (calm) return;
+      var nx = tops[i + 1], out = nx == null ? 0 : Math.max(0, Math.min(1, (s + vh - nx) / vh));
+      if (out > 0) {
+        var dir = i % 2 ? 1 : -1;
+        p.style.transform = 'rotate(' + (out * 1.6 * dir).toFixed(3) + 'deg) scale(' + (1 - out * .06).toFixed(4) + ')';
+        p.style.filter = 'brightness(' + (1 - out * .5).toFixed(3) + ')';
+      } else if (p.style.transform) { p.style.transform = ''; p.style.filter = ''; }
+    });
+    marks.forEach(function (a, i) { a.classList.toggle('on', i === Math.min(cur, marks.length - 1)); });
+  }
+  addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', layout);
+  addEventListener('load', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+  document.querySelectorAll('.ransom').forEach(ransom);
+  layout();
+})();
+</script>
 </body>
 </html>
